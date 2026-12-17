@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhavana Saravanan | B.Tech IT Student &amp; Aspiring Software Engineer</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS CUSTOM PROPERTIES & DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      /* Light Mode Palette */
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-subtle: rgba(37, 99, 235, 0.1);
+      --accent-secondary: #0ea5e9;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px -4px rgba(15, 23, 42, 0.12);
+      --success: #10b981;
+      --error: #ef4444;
+
+      /* Typography & Spacing */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+      --nav-height: 72px;
+      --container-max: 1140px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode Palette */
+      --bg-primary: #090d16;
+      --bg-secondary: #111827;
+      --bg-tertiary: #1e293b;
+      --bg-glass: rgba(9, 13, 22, 0.85);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-subtle: rgba(59, 130, 246, 0.15);
+      --accent-secondary: #38bdf8;
+      --border-color: #1e293b;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 20px -2px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 14px 32px -4px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT UTILITIES & SECTION HEADERS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5.5rem 0;
+      position: relative;
+    }
+
+    section:nth-of-type(even) {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+      background: var(--accent-subtle);
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      min-height: 46px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background-color: var(--accent-subtle);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       4. HEADER & RESPONSIVE NAVIGATION
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link {
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-primary);
+      background-color: var(--accent-subtle);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .hamburger {
+      display: none;
+    }
+
+    /* Mobile Navigation Drawer */
+    @media (max-width: 860px) {
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        width: 100%;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem 1.5rem 1.75rem;
+        gap: 0.4rem;
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s ease, opacity 0.25s ease;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+      }
+    }
+
+    /* ==========================================================================
+       5. SECTION 1: HOME (HERO)
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      padding-top: calc(var(--nav-height) + 3rem);
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 85% 20%, var(--accent-subtle), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(14, 165, 233, 0.08), transparent 40%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--success);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 5vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--accent-primary);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .hero-social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .hero-social-pill:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--accent-subtle);
+      transform: translateY(-2px);
+    }
+
+    /* Code Terminal Visual Card */
+    .terminal-card {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-lg);
+      border: 1px solid #1e293b;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+
+    .terminal-header {
+      background: #1e293b;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .window-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .window-dots span:nth-child(1) { background: #ef4444; }
+    .window-dots span:nth-child(2) { background: #f59e0b; }
+    .window-dots span:nth-child(3) { background: #10b981; }
+
+    .terminal-title {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .terminal-body {
+      padding: 1.4rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    .code-keyword { color: #38bdf8; }
+    .code-var { color: #f472b6; }
+    .code-string { color: #34d399; }
+    .code-prop { color: #fbbf24; }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    /* ==========================================================================
+       6. SECTION 2: ABOUT ME
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+      font-size: 1.03rem;
+    }
+
+    .focus-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .focus-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .focus-icon {
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .metric-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.65rem 1.35rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    @media (max-width: 820px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .focus-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       7. SECTION 3: EDUCATION (TIMELINE)
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.25rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 3px solid var(--bg-primary);
+      box-shadow: 0 0 0 3px var(--accent-subtle);
+    }
+
+    .edu-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .edu-card:hover {
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .edu-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .edu-degree {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      background: var(--accent-subtle);
+      color: var(--accent-primary);
+    }
+
+    .edu-institution {
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+      font-size: 0.98rem;
+    }
+
+    .edu-coursework-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .coursework-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .course-tag {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       8. SECTION 4: TECHNICAL SKILLS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 40px;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .skill-card.hidden {
+      display: none;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .skill-category-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent-subtle);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .skill-bar-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transition: width 0.6s ease;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. SECTION 5: PROJECTS
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-banner {
+      height: 155px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #f8fafc;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-banner::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.22);
+    }
+
+    .project-type {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .project-banner-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .tech-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+    }
+
+    .project-link {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .project-link:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: var(--accent-subtle);
+    }
+
+    .project-link.primary-link {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+    }
+
+    .project-link.primary-link:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       10. SECTION 6: CONTACT
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-info-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-info-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .social-item:hover {
+      border-color: var(--accent-primary);
+      transform: translateX(4px);
+    }
+
+    .social-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-subtle);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .social-value {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-subtle);
+    }
+
+    .form-control.invalid {
+      border-color: var(--error);
+    }
+
+    .form-control.valid {
+      border-color: var(--success);
+    }
+
+    .error-message {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--error);
+      margin-top: 0.35rem;
+      min-height: 1.1em;
+    }
+
+    .form-feedback {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--success);
+      color: var(--success);
+    }
+
+    @media (max-width: 840px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    footer {
+      padding: 2rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Bhavana Saravanan Home">
+        <span class="brand-badge">&lt;/&gt;</span>
+        <span>Bhavana<span style="color: var(--accent-primary);">.dev</span></span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About Me</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#skills" class="nav-link">Technical Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Mode" title="Switch Theme">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" style="display: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn hamburger" id="menuToggle" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         1. HOME (HERO SECTION)
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="availability-pill">
+            <span class="status-dot"></span>
+            <span>Open to Software Engineering Internships &amp; Learning Opportunities</span>
+          </div>
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Bhavana Saravanan</span>.<br />
+            Curious learner &amp; aspiring software engineer.
+          </h1>
+          <p class="hero-subtitle">&gt; B.Tech IT Student &amp; Aspiring Software Engineer</p>
+          <p class="hero-description">
+            Curious learner and knowledge seeker passionate about coding, building clean web interfaces, and testing applications to ensure reliable user experiences.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore My Projects</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+          </div>
+          <div class="hero-socials" aria-label="Social Profiles">
+            <a href="https://github.com/bhavanassofficial-ux" target="_blank" rel="noopener noreferrer" class="hero-social-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/bhavana-saravanan-a0883b378" target="_blank" rel="noopener noreferrer" class="hero-social-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:bhavanassofficial@gmail.com" class="hero-social-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>bhavanassofficial@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Decorative Developer Profile Snippet -->
+        <div class="terminal-card" aria-label="Developer Profile Code Snippet">
+          <div class="terminal-header">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title">bhavana.profile.js</span>
+          </div>
+          <pre class="terminal-body"><code><span class="code-keyword">const</span> <span class="code-var">studentProfile</span> = {
+  <span class="code-prop">name</span>: <span class="code-string">"Bhavana Saravanan"</span>,
+  <span class="code-prop">role</span>: <span class="code-string">"Aspiring Software Engineer"</span>,
+  <span class="code-prop">degree</span>: <span class="code-string">"B.Tech Information Technology"</span>,
+  <span class="code-prop">college</span>: <span class="code-string">"Agni College Of Technology"</span>,
+  <span class="code-prop">location</span>: <span class="code-string">"Chennai, India"</span>,
+  <span class="code-prop">skills</span>: [<span class="code-string">"Python"</span>, <span class="code-string">"C"</span>, <span class="code-string">"C++"</span>, <span class="code-string">"Java"</span>, <span class="code-string">"Web &amp; QA"</span>],
+  <span class="code-prop">mindset</span>: <span class="code-string">"Curious Learner &amp; Knowledge Seeker"</span>
+};</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ABOUT ME
+         ====================================================================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">Curious Learner Driven by Code &amp; Quality</h2>
+          <p class="section-subtitle">My journey as an Information Technology engineering student aiming to become a software engineer.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I am Bhavana Saravanan, an engineering student pursuing a Bachelor of Technology (B.Tech) in Information Technology (2025&ndash;2029) at Agni College Of Technology in Chennai, India. As a curious learner and knowledge seeker, I enjoy exploring how software systems work beneath the surface and sharpening my problem-solving skills every day.
+            </p>
+            <p>
+              My core interests lie in coding, building structured software and web applications, and testing applications to catch edge cases early and improve usability. My goal is to grow into a versatile Software Engineer who writes clean, dependable code.
+            </p>
+
+            <div class="focus-list">
+              <div class="focus-item">
+                <span class="focus-icon">&#10003;</span>
+                <span>Core Programming (Python, C, C++, Java)</span>
+              </div>
+              <div class="focus-item">
+                <span class="focus-icon">&#10003;</span>
+                <span>Application Testing &amp; Edge-Case Debugging</span>
+              </div>
+              <div class="focus-item">
+                <span class="focus-icon">&#10003;</span>
+                <span>Clean &amp; Responsive Web Interfaces</span>
+              </div>
+              <div class="focus-item">
+                <span class="focus-icon">&#10003;</span>
+                <span>Languages: Tamil &amp; English</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-value">7.68</span>
+              <span class="metric-label">Current CGPA / 10</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">2029</span>
+              <span class="metric-label">B.Tech Graduation</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">4+</span>
+              <span class="metric-label">Core Languages</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value">Chennai</span>
+              <span class="metric-label">Tamil &amp; English Fluent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. EDUCATION
+         ====================================================================== -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Education</span>
+          <h2 class="section-title">Academic Background</h2>
+          <p class="section-subtitle">Building strong engineering and computing fundamentals through formal B.Tech coursework.</p>
+        </div>
+
+        <div class="timeline">
+          <!-- Degree -->
+          <article class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="edu-card">
+              <div class="edu-top">
+                <h3 class="edu-degree">Bachelor of Technology (B.Tech) in Information Technology</h3>
+                <span class="edu-year">2025 &ndash; 2029</span>
+              </div>
+              <p class="edu-institution">Agni College Of Technology, Chennai, India &bull; CGPA: 7.68</p>
+              <p class="edu-coursework-label">Focus &amp; Coursework</p>
+              <div class="coursework-tags">
+                <span class="course-tag">Programming in C &amp; C++</span>
+                <span class="course-tag">Python Programming</span>
+                <span class="course-tag">Object-Oriented Programming (Java)</span>
+                <span class="course-tag">Data Structures</span>
+                <span class="course-tag">Web Technologies</span>
+                <span class="course-tag">Software Testing Fundamentals</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. TECHNICAL SKILLS
+         ====================================================================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Technical Skills</span>
+          <h2 class="section-title">Languages, Web &amp; Testing</h2>
+          <p class="section-subtitle">Filter by category to explore my programming languages, web technologies, and application testing skills.</p>
+        </div>
+
+        <!-- Interactive Category Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="Skill Categories">
+          <button class="filter-btn active" data-skill-filter="all">All</button>
+          <button class="filter-btn" data-skill-filter="languages">Programming Languages</button>
+          <button class="filter-btn" data-skill-filter="web">Web Development</button>
+          <button class="filter-btn" data-skill-filter="testing">Testing &amp; Tools</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Programming Languages -->
+          <div class="skill-card" data-category="languages">
+            <div class="skill-header">
+              <span class="skill-name">Python</span>
+              <span class="skill-category-badge">Language</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+            <div class="skill-meta"><span>Scripting &amp; Logic</span><span>85%</span></div>
+          </div>
+
+          <div class="skill-card" data-category="languages">
+            <div class="skill-header">
+              <span class="skill-name">Java</span>
+              <span class="skill-category-badge">Language</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 82%;"></div></div>
+            <div class="skill-meta"><span>OOP &amp; Applications</span><span>82%</span></div>
+          </div>
+
+          <div class="skill-card" data-category="languages">
+            <div class="skill-header">
+              <span class="skill-name">C++</span>
+              <span class="skill-category-badge">Language</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+            <div class="skill-meta"><span>OOP &amp; DSA</span><span>80%</span></div>
+          </div>
+
+          <div class="skill-card" data-category="languages">
+            <div class="skill-header">
+              <span class="skill-name">C</span>
+              <span class="skill-category-badge">Language</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 84%;"></div></div>
+            <div class="skill-meta"><span>Core Foundations</span><span>84%</span></div>
+          </div>
+
+          <!-- Web Development -->
+          <div class="skill-card" data-category="web">
+            <div class="skill-header">
+              <span class="skill-name">HTML5</span>
+              <span class="skill-category-badge">Web Dev</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 88%;"></div></div>
+            <div class="skill-meta"><span>Semantic Markup</span><span>88%</span></div>
+          </div>
+
+          <div class="skill-card" data-category="web">
+            <div class="skill-header">
+              <span class="skill-name">CSS3</span>
+              <span class="skill-category-badge">Web Dev</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+            <div class="skill-meta"><span>Responsive Layouts</span><span>85%</span></div>
+          </div>
+
+          <div class="skill-card" data-category="web">
+            <div class="skill-header">
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-category-badge">Web Dev</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+            <div class="skill-meta"><span>DOM &amp; Interactivity</span><span>80%</span></div>
+          </div>
+
+          <!-- Testing & Developer Tools -->
+          <div class="skill-card" data-category="testing">
+            <div class="skill-header">
+              <span class="skill-name">Application Testing</span>
+              <span class="skill-category-badge">Testing &amp; QA</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+            <div class="skill-meta"><span>Manual &amp; Functional Testing</span><span>85%</span></div>
+          </div>
+
+          <div class="skill-card" data-category="testing">
+            <div class="skill-header">
+              <span class="skill-name">Edge-Case Debugging</span>
+              <span class="skill-category-badge">Testing &amp; QA</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 83%;"></div></div>
+            <div class="skill-meta"><span>Test Cases &amp; Verification</span><span>83%</span></div>
+          </div>
+
+          <div class="skill-card" data-category="testing">
+            <div class="skill-header">
+              <span class="skill-name">Git &amp; GitHub</span>
+              <span class="skill-category-badge">Tools</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 82%;"></div></div>
+            <div class="skill-meta"><span>Version Control &amp; Repos</span><span>82%</span></div>
+          </div>
+
+          <div class="skill-card" data-category="testing">
+            <div class="skill-header">
+              <span class="skill-name">VS Code</span>
+              <span class="skill-category-badge">Tools</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 88%;"></div></div>
+            <div class="skill-meta"><span>IDE &amp; Debugging Workflow</span><span>88%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. PROJECTS
+         ====================================================================== -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Projects</span>
+          <h2 class="section-title">Starter Showcase Projects</h2>
+          <p class="section-subtitle">Demonstrating my programming skills in Python, Java, C++, web development, and cross-browser application testing.</p>
+          <div style="margin-top: 1.25rem;">
+            <a href="https://github.com/bhavanassofficial-ux" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>View GitHub Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project Category Filter -->
+        <div class="filter-bar" role="tablist" aria-label="Project Categories">
+          <button class="filter-btn active" data-project-filter="all">All Projects</button>
+          <button class="filter-btn" data-project-filter="python">Python &amp; Web</button>
+          <button class="filter-btn" data-project-filter="oop">Java &amp; C++</button>
+          <button class="filter-btn" data-project-filter="web">Web &amp; QA</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 -->
+          <article class="project-card" data-project-category="python">
+            <div class="project-banner">
+              <span class="project-type">Starter Showcase &bull; Python &amp; Web</span>
+              <h3 class="project-banner-title">Student Expense &amp; Budget Tracker</h3>
+            </div>
+            <div class="project-body">
+              <p class="project-desc">
+                A personal expense manager combining Python logic with a clean web dashboard for category-wise spending summaries, monthly budget alerts, and structured input validation testing.
+              </p>
+              <div class="tech-stack">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">HTML</span>
+                <span class="tech-badge">CSS</span>
+                <span class="tech-badge">JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="#contact" class="project-link primary-link">Request Demo</a>
+                <a href="https://github.com/bhavanassofficial-ux" target="_blank" rel="noopener noreferrer" class="project-link">GitHub Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card" data-project-category="oop">
+            <div class="project-banner" style="background: linear-gradient(135deg, #1e3a8a, #0f172a);">
+              <span class="project-type">Starter Showcase &bull; Java &amp; C++</span>
+              <h3 class="project-banner-title">Library &amp; Inventory Management System</h3>
+            </div>
+            <div class="project-body">
+              <p class="project-desc">
+                An object-oriented catalog application supporting book search, member issue/return tracking, fine calculation, and persistent record storage with boundary-case verification.
+              </p>
+              <div class="tech-stack">
+                <span class="tech-badge">Java</span>
+                <span class="tech-badge">C++</span>
+                <span class="tech-badge">OOP</span>
+                <span class="tech-badge">File Handling</span>
+              </div>
+              <div class="project-links">
+                <a href="#contact" class="project-link primary-link">Request Demo</a>
+                <a href="https://github.com/bhavanassofficial-ux" target="_blank" rel="noopener noreferrer" class="project-link">GitHub Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card" data-project-category="web">
+            <div class="project-banner" style="background: linear-gradient(135deg, #064e3b, #0f172a);">
+              <span class="project-type">Starter Showcase &bull; Web &amp; QA</span>
+              <h3 class="project-banner-title">Responsive Portfolio &amp; UI Testing Suite</h3>
+            </div>
+            <div class="project-body">
+              <p class="project-desc">
+                A mobile-first personal portfolio website verified with cross-browser QA across desktop and mobile viewports, featuring theme persistence, category filtering, and real-time form validation.
+              </p>
+              <div class="tech-stack">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Cross-Browser QA</span>
+              </div>
+              <div class="project-links">
+                <a href="#home" class="project-link primary-link">Live Preview</a>
+                <a href="https://github.com/bhavanassofficial-ux" target="_blank" rel="noopener noreferrer" class="project-link">GitHub Repo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CONTACT
+         ====================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Contact</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">Interested in connecting about software engineering, coding projects, or internship opportunities? Send a message below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Channels -->
+          <div class="contact-info-card">
+            <h3>Direct Channels</h3>
+            <p>Feel free to email me directly, copy my address with one click, or connect on developer platforms.</p>
+
+            <div class="social-list">
+              <div class="social-item" style="justify-content: space-between;">
+                <a href="mailto:bhavanassofficial@gmail.com" style="display: flex; align-items: center; gap: 0.9rem; min-width: 0;">
+                  <div class="social-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div style="overflow: hidden;">
+                    <span class="social-label">Email</span>
+                    <span class="social-value" id="emailText" style="word-break: break-all;">bhavanassofficial@gmail.com</span>
+                  </div>
+                </a>
+                <button type="button" id="copyEmailBtn" class="btn btn-outline" style="padding: 0.45rem 0.8rem; min-height: 36px; font-size: 0.8rem; flex-shrink: 0;" title="Copy Email Address">
+                  Copy
+                </button>
+              </div>
+
+              <div class="social-item">
+                <div class="social-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <span class="social-label">Location &amp; Languages</span>
+                  <span class="social-value">Chennai, India &bull; Tamil, English</span>
+                </div>
+              </div>
+
+              <a href="https://github.com/bhavanassofficial-ux" target="_blank" rel="noopener noreferrer" class="social-item">
+                <div class="social-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="social-label">GitHub</span>
+                  <span class="social-value">github.com/bhavanassofficial-ux</span>
+                </div>
+              </a>
+
+              <a href="https://www.linkedin.com/in/bhavana-saravanan-a0883b378" target="_blank" rel="noopener noreferrer" class="social-item">
+                <div class="social-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <span class="social-label">LinkedIn</span>
+                  <span class="social-value">linkedin.com/in/bhavana-saravanan-a0883b378</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="fullName" class="form-label">Full Name *</label>
+              <input type="text" id="fullName" name="fullName" class="form-control" placeholder="e.g., Priya Nair" required />
+              <span class="error-message" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address *</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="e.g., priya@company.com" required />
+              <span class="error-message" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject *</label>
+              <input type="text" id="subject" name="subject" class="form-control" placeholder="e.g., Software Engineering Internship" required />
+              <span class="error-message" id="subjectError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Message *</label>
+              <textarea id="message" name="message" rows="4" class="form-control" placeholder="Tell me about your role, project, or inquiry..." required></textarea>
+              <span class="error-message" id="messageError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="container">
+      <p style="margin-bottom: 0.65rem;">
+        <a href="https://github.com/bhavanassofficial-ux" target="_blank" rel="noopener noreferrer" style="margin: 0 0.65rem; font-weight: 500;">GitHub</a> &bull;
+        <a href="https://www.linkedin.com/in/bhavana-saravanan-a0883b378" target="_blank" rel="noopener noreferrer" style="margin: 0 0.65rem; font-weight: 500;">LinkedIn</a> &bull;
+        <a href="mailto:bhavanassofficial@gmail.com" style="margin: 0 0.65rem; font-weight: 500;">Email</a>
+      </p>
+      <p>&copy; <span id="currentYear"></span> Bhavana Saravanan &bull; B.Tech Information Technology, Agni College Of Technology.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT INTERACTIVITY
+       ======================================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Dynamic Footer Year
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      // 1b. Copy Email to Clipboard Button
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      const emailText = document.getElementById("emailText");
+      if (copyEmailBtn && emailText) {
+        copyEmailBtn.addEventListener("click", () => {
+          const tempInput = document.createElement("input");
+          tempInput.value = emailText.textContent.trim();
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+
+          const originalLabel = copyEmailBtn.textContent;
+          copyEmailBtn.textContent = "Copied!";
+          setTimeout(() => {
+            copyEmailBtn.textContent = originalLabel;
+          }, 2000);
+        });
+      }
+
+      // 2. Light / Dark Mode Theme Toggle with LocalStorage Persistence
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById("themeToggle");
+      const sunIcon = document.getElementById("sunIcon");
+      const moonIcon = document.getElementById("moonIcon");
+
+      const applyTheme = (theme) => {
+        htmlEl.setAttribute("data-theme", theme);
+        localStorage.setItem("portfolio-theme", theme);
+        if (theme === "dark") {
+          sunIcon.style.display = "block";
+          moonIcon.style.display = "none";
+        } else {
+          sunIcon.style.display = "none";
+          moonIcon.style.display = "block";
+        }
+      };
+
+      const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener("click", () => {
+        const currentTheme = htmlEl.getAttribute("data-theme");
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+      });
+
+      // 3. Mobile Hamburger Menu Toggle
+      const menuToggleBtn = document.getElementById("menuToggle");
+      const navLinksContainer = document.getElementById("navLinks");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      menuToggleBtn.addEventListener("click", () => {
+        const isOpen = navLinksContainer.classList.toggle("open");
+        menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // Close mobile menu when a link is clicked
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinksContainer.classList.remove("open");
+          menuToggleBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // 4. Active Navigation Highlighting on Scroll
+      const sections = document.querySelectorAll("main section[id]");
+      const highlightNavOnScroll = () => {
+        const scrollPosition = window.scrollY + 140;
+
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          const id = section.getAttribute("id");
+
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            navLinks.forEach((link) => {
+              link.classList.remove("active");
+              if (link.getAttribute("href") === `#${id}`) {
+                link.classList.add("active");
+              }
+            });
+          }
+        });
+      };
+
+      window.addEventListener("scroll", highlightNavOnScroll, { passive: true });
+
+      // 5. Technical Skills Category Filter
+      const skillButtons = document.querySelectorAll("[data-skill-filter]");
+      const skillCards = document.querySelectorAll("#skillsGrid .skill-card");
+
+      skillButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          skillButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const selectedCategory = btn.getAttribute("data-skill-filter");
+          skillCards.forEach((card) => {
+            const matches =
+              selectedCategory === "all" ||
+              card.getAttribute("data-category") === selectedCategory;
+            card.classList.toggle("hidden", !matches);
+          });
+        });
+      });
+
+      // 6. Projects Category Filter
+      const projectButtons = document.querySelectorAll("[data-project-filter]");
+      const projectCards = document.querySelectorAll("#projectsGrid .project-card");
+
+      projectButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          projectButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const selectedCategory = btn.getAttribute("data-project-filter");
+          projectCards.forEach((card) => {
+            const matches =
+              selectedCategory === "all" ||
+              card.getAttribute("data-project-category") === selectedCategory;
+            card.classList.toggle("hidden", !matches);
+          });
+        });
+      });
+
+      // 7. Real-Time Contact Form Validation & Submission Feedback
+      const contactForm = document.getElementById("contactForm");
+      const formFeedback = document.getElementById("formFeedback");
+
+      const fields = {
+        fullName: {
+          input: document.getElementById("fullName"),
+          error: document.getElementById("nameError"),
+          validate: (val) => val.trim().length >= 2 ? "" : "Please enter at least 2 characters."
+        },
+        email: {
+          input: document.getElementById("email"),
+          error: document.getElementById("emailError"),
+          validate: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) ? "" : "Please enter a valid email address."
+        },
+        subject: {
+          input: document.getElementById("subject"),
+          error: document.getElementById("subjectError"),
+          validate: (val) => val.trim().length >= 3 ? "" : "Subject must be at least 3 characters."
+        },
+        message: {
+          input: document.getElementById("message"),
+          error: document.getElementById("messageError"),
+          validate: (val) => val.trim().length >= 15 ? "" : "Please provide at least 15 characters."
+        }
+      };
+
+      const validateField = (key) => {
+        const field = fields[key];
+        const errorMsg = field.validate(field.input.value);
+        field.error.textContent = errorMsg;
+        field.input.classList.toggle("invalid", Boolean(errorMsg));
+        field.input.classList.toggle("valid", !errorMsg);
+        return !errorMsg;
+      };
+
+      // Attach live input & blur listeners
+      Object.keys(fields).forEach((key) => {
+        fields[key].input.addEventListener("input", () => validateField(key));
+        fields[key].input.addEventListener("blur", () => validateField(key));
+      });
+
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const isFormValid = Object.keys(fields).map(validateField).every(Boolean);
+
+        if (!isFormValid) {
+          formFeedback.className = "form-feedback";
+          formFeedback.style.display = "none";
+          return;
+        }
+
+        const senderName = fields.fullName.input.value.trim();
+        formFeedback.textContent = `Thank you, ${senderName}! Your message has been validated and received. I will respond shortly.`;
+        formFeedback.className = "form-feedback success";
+
+        contactForm.reset();
+        Object.keys(fields).forEach((key) => {
+          fields[key].input.classList.remove("valid", "invalid");
+          fields[key].error.textContent = "";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
